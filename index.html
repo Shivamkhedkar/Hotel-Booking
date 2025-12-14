@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HOTEL BOOKING</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div class="brand">HOTEL BOOKING</div>
+        <div class="spacer"></div>
+        
+        <div id="coinBalance" class="coin-badge hidden">
+           <span style="font-size: 1.2rem;">🪙</span> 
+           <span>0 Coins</span>
+        </div>
+
+        <button id="notifButton" class="icon-button" title="Notifications">🔔</button>
+        <button id="gearButton" class="icon-button" title="Menu">⚙</button>
+        <div id="gearMenu" class="gear-menu hidden">
+          <button data-action="profile">Profile</button>
+          <button data-action="settings">Settings</button>
+          <button data-action="theme">Toggle Theme</button>
+          <button data-action="feedback">Feedback</button>
+          <button data-action="complaint">Complaints</button>
+          <button data-action="logout" class="danger">Log out</button>
+        </div>
+        <div id="notifPanel" class="notif-panel hidden">
+          <div class="notif-header">
+            <div>Notifications</div>
+            <div class="actions">
+              <button id="markAllRead" class="btn">Mark all read</button>
+              <button id="clearNotifs" class="btn danger">Clear</button>
+            </div>
+          </div>
+          <div id="notifList" class="list"></div>
+        </div>
+      </header>
+
+      <div class="parallax-scene" aria-hidden="true">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+      </div>
+
+      <main>
+        <section id="view-auth" class="view">
+          <div class="auth-card glass">
+            <div class="tabs">
+              <button class="tab-button active" data-tab="login">Login</button>
+              <button class="tab-button" data-tab="signup">Sign Up</button>
+            </div>
+            <div class="tab-contents">
+              <div id="tab-login" class="tab-content active">
+                <form id="loginForm" class="form-grid">
+                  <div class="form-row">
+                    <label>Username or Email</label>
+                    <input type="text" id="loginIdentifier" required />
+                  </div>
+                  <div class="form-row">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required />
+                  </div>
+                  <div class="form-row inline">
+                    <label class="switch">
+                      <input type="checkbox" id="isAdminLogin" />
+                      <span class="slider"></span>
+                    </label>
+                    <span>Login as Admin</span>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn primary">Login</button>
+                    <button type="button" id="googleLogin" class="btn google">Continue with Google</button>
+                  </div>
+                  <div class="form-foot">
+                    <button type="button" id="forgotPassword" class="link-button">Forgot password?</button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="tab-signup" class="tab-content">
+                <form id="signupForm" class="form-grid">
+                  <div class="form-row">
+                    <label>Username</label>
+                    <input type="text" id="signupUsername" required />
+                  </div>
+                  <div class="form-row">
+                    <label>Email</label>
+                    <input type="email" id="signupEmail" required />
+                  </div>
+                  <div class="form-row">
+                    <label>Password</label>
+                    <input type="password" id="signupPassword" required minlength="6" />
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn primary">Create account</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-user-info" class="view hidden">
+          <div class="container">
+            <h2>Complete Your Profile</h2>
+            <form id="userInfoForm" class="form-grid two-col">
+              <div class="form-row">
+                <label>Full Name</label>
+                <input type="text" id="infoName" required />
+              </div>
+              <div class="form-row">
+                <label>Phone</label>
+                <input type="tel" id="infoPhone" required />
+              </div>
+              <div class="form-row wide">
+                <label>Address</label>
+                <input type="text" id="infoAddress" required />
+              </div>
+              <div class="form-row">
+                <label>City</label>
+                <input type="text" id="infoCity" required />
+              </div>
+              <div class="form-row">
+                <label>State</label>
+                <input type="text" id="infoState" value="Maharashtra" required />
+              </div>
+              <div class="form-row">
+                <label>ZIP/Postal</label>
+                <input type="text" id="infoZip" required />
+              </div>
+              <div class="form-actions wide">
+                <button type="submit" class="btn primary">Save & Continue to Booking</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="view-booking" class="view hidden">
+          <div class="container">
+            <div class="filters glass">
+              <div class="filter-grid">
+                 <div class="filter-row" style="grid-template-columns: 1fr;">
+                    <div>
+                        <label>Search by Name</label>
+                        <input type="search" id="filterSearch" placeholder="e.g., Sea View, Luxury Suite...">
+                    </div>
+                </div>
+                <div class="filter-row">
+                  <div>
+                    <label>City (Maharashtra)</label>
+                    <select id="filterCity">
+                      <option value="">All</option>
+                      <option>Mumbai</option>
+                      <option>Pune</option>
+                      <option>Nagpur</option>
+                      <option>Thane</option>
+                      <option>Navi Mumbai</option>
+                      <option>Nashik</option>
+                      <option>Aurangabad</option>
+                      <option>Kolhapur</option>
+                      <option>Solapur</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Room Type</label>
+                    <select id="filterType">
+                      <option value="">All</option>
+                      <option>Single</option>
+                      <option>Double</option>
+                      <option>Suite</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Min Price</label>
+                    <input type="number" id="filterMin" placeholder="0" />
+                  </div>
+                  <div>
+                    <label>Max Price</label>
+                    <input type="number" id="filterMax" placeholder="10000" />
+                  </div>
+                </div>
+                <div class="filter-row">
+                  <div>
+                    <label>Check-in</label>
+                    <input type="date" id="filterCheckIn" />
+                  </div>
+                  <div>
+                    <label>Check-out</label>
+                    <input type="date" id="filterCheckOut" />
+                  </div>
+                  <div>
+                    <label>Guests</label>
+                    <input type="number" id="filterGuests" min="1" value="1" />
+                  </div>
+                  <div>
+                    <label>Sort</label>
+                    <select id="filterSort">
+                      <option value="">Relevance</option>
+                      <option value="price-asc">Price: Low to High</option>
+                      <option value="price-desc">Price: High to Low</option>
+                      <option value="rating-desc">Rating: High to Low</option>
+                      <option value="newest">Newest</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="filter-submit">
+                <button id="searchButton" class="btn primary">Submit</button>
+              </div>
+            </div>
+
+            <div id="roomsGrid" class="grid"></div>
+
+            <div class="section">
+              <h3>My Bookings</h3>
+              <div id="bookingsList" class="list"></div>
+            </div>
+
+            <div class="section">
+              <h3>My Favorites</h3>
+              <div id="favoritesList" class="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-admin" class="view hidden">
+          <div class="container">
+            <div class="admin-grid">
+              <div class="admin-card glass">
+                <h3>Create / Manage Rooms</h3>
+                <form id="createRoomForm" class="form-grid two-col">
+                  <div class="form-row">
+                    <label>Title</label>
+                    <input id="roomTitle" required />
+                  </div>
+                  <div class="form-row">
+                    <label>City</label>
+                    <input id="roomCity" placeholder="Any city" required />
+                  </div>
+                  <div class="form-row">
+                    <label>Type</label>
+                    <select id="roomType">
+                      <option>Single</option>
+                      <option>Double</option>
+                      <option>Suite</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <label>Price (₹)</label>
+                    <input type="number" id="roomPrice" min="0" required />
+                  </div>
+                  <div class="form-row">
+                    <label>Capacity (guests)</label>
+                    <input type="number" id="roomCapacity" min="1" value="2" />
+                  </div>
+                  <div class="form-row">
+                    <label>Image URL</label>
+                    <input type="url" id="roomImage" placeholder="https://example.com/image.jpg" />
+                  </div>
+                  <div class="form-row wide">
+                    <label>Description</label>
+                    <textarea id="roomDesc" rows="2"></textarea>
+                  </div>
+                  <div class="form-actions wide">
+                    <button type="submit" class="btn primary">Add Room</button>
+                  </div>
+                </form>
+                <div id="adminRooms" class="list"></div>
+              </div>
+
+              <div class="admin-card glass">
+                <h3>Analytics (Last 30 days)</h3>
+                <label>Bookings per Day</label>
+                <canvas id="bookingsChart" height="150"></canvas>
+                <label>Revenue per Day (₹)</label>
+                <canvas id="paymentsChart" height="150"></canvas>
+                <div class="stats">
+                  <div class="stat"><span id="statLogins">0</span><label>Logins</label></div>
+                  <div class="stat"><span id="statBookings">0</span><label>Rooms Booked</label></div>
+                  <div class="stat"><span id="statRevenue">₹0</span><label>Payments</label></div>
+                  <div class="stat"><span id="statUsers">0</span><label>Users</label></div>
+                </div>
+                <div class="form-actions" style="margin-top:10px">
+                  <button id="exportCsvBtn" class="btn">Export Bookings CSV</button>
+                </div>
+              </div>
+
+              <div class="admin-card glass">
+                <h3>Feedback</h3>
+                <div id="adminFeedback" class="list"></div>
+              </div>
+
+              <div class="admin-card glass">
+                <h3>Complaints</h3>
+                <div id="adminComplaints" class="list"></div>
+              </div>
+
+              <div class="admin-card glass">
+                <h3>Send Notification</h3>
+                <form id="adminNotifForm" class="form-grid">
+                  <div class="form-row">
+                    <label>Message</label>
+                    <textarea id="adminNotifMsg" rows="2" placeholder="Notification message to all users"></textarea>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn primary">Send</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="admin-card glass">
+                <h3>Users</h3>
+                <div id="adminUsers" class="list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div id="modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3 id="modalTitle">Title</h3>
+            <button id="modalClose" class="icon-button">✕</button>
+          </div>
+          <div id="modalBody" class="modal-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="chatWidget" class="chat-widget hidden">
+      <div class="chat-header">
+        <span>Support</span>
+        <button id="closeChat">✕</button>
+      </div>
+      <div id="chatMessages" class="chat-messages">
+        <div class="msg bot">Hi! I'm your virtual assistant. Ask me about check-in, wifi, or refunds!</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Type a message...">
+        <button id="sendChat">➤</button>
+      </div>
+    </div>
+    <button id="chatToggle" class="chat-toggle">💬</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
